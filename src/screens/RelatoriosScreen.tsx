@@ -172,7 +172,11 @@ export default function RelatoriosScreen() {
       return;
     }
 
-    if (item.id === 'visitas_data' || item.id === 'clientes_mais_visitados') {
+    if (
+      item.id === 'visitas_data' ||
+      item.id === 'clientes_mais_visitados' ||
+      item.id === 'clientes_menos_visitados'
+    ) {
       setDataInicial('');
       setDataFinal('');
       setModalPeriodoVisible(true);
@@ -292,6 +296,10 @@ export default function RelatoriosScreen() {
                 <Text style={styles.titulo}>{item.titulo}</Text>
                 {item.id === 'clientes_sem_visita' && (
                   <Text style={styles.subtitulo}>Definir quantidade de dias</Text>
+                )}
+                {(item.id === 'clientes_mais_visitados' ||
+                  item.id === 'clientes_menos_visitados') && (
+                  <Text style={styles.subtitulo}>Definir período de análise</Text>
                 )}
               </View>
               {loading && selectedRelatorio?.id === item.id ? (

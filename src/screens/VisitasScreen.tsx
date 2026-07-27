@@ -571,8 +571,16 @@ const carregarDados = async () => {
     
     const getStatusText = () => {
       if (!item.ultimaVisita) return '🚫 Nunca visitada';
-      if (item.statusAtraso === 'critico') return `⚠️ ${item.diasDesdeUltimaVisita} dias sem visita!`;
-      if (item.statusAtraso === 'atencao') return `📢 Faltam ${item.diasRestantes} dias`;
+      if (item.statusAtraso === 'critico') {
+        return item.diasDesdeUltimaVisita === 1
+          ? '⚠️ 1 dia sem visita!'
+          : `⚠️ ${item.diasDesdeUltimaVisita} dias sem visita!`;
+      }
+      if (item.statusAtraso === 'atencao') {
+        return item.diasRestantes === 1
+          ? '📢 Falta 1 dia'
+          : `📢 Faltam ${item.diasRestantes} dias`;
+      }
       return `✅ Última visita: ${formatarDataBR(item.ultimaVisita.data_visita)}`;
     };
     

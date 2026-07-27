@@ -1238,7 +1238,13 @@ const renderAssinaturaAba = () => (
         />
       )}
 
-      <View pointerEvents="none" style={styles.signatureGuideLine} />
+      <View
+        pointerEvents="none"
+        style={[
+          styles.signatureGuideLine,
+          telaEmPaisagem && styles.signatureGuideLinePaisagem,
+        ]}
+      />
 
     </View>
 
@@ -1668,6 +1674,8 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: '#6C757D',
     marginTop: 4,
+    textAlign: 'center',
+    width: '100%',
   },
   infoCard: {
     backgroundColor: '#FFFFFF',
@@ -1886,6 +1894,11 @@ const styles = StyleSheet.create({
     borderRadius: 1,
     zIndex: 10,
     elevation: 10,
+  },
+  signatureGuideLinePaisagem: {
+    left: 28,
+    right: 28,
+    top: '84%',
   },
   webSignatureFallback: {
     flex: 1,

@@ -128,10 +128,14 @@ export default function HomeScreen() {
     }
 
     if (empresa.statusAtraso === 'critico') {
-      return `${empresa.diasDesdeUltimaVisita} dias sem visita`;
+      return empresa.diasDesdeUltimaVisita === 1
+        ? '1 dia sem visita'
+        : `${empresa.diasDesdeUltimaVisita} dias sem visita`;
     }
 
-    return `Faltam ${empresa.diasRestantes} dias`;
+    return empresa.diasRestantes === 1
+      ? 'Falta 1 dia'
+      : `Faltam ${empresa.diasRestantes} dias`;
   };
 
   const renderEmpresaAviso = (empresa: EmpresaAvisoVisita) => (
