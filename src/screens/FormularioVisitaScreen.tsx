@@ -550,6 +550,10 @@ const visita =
       Alert.alert('Erro', 'Informe a hora de término');
       return false;
     }
+    if (!horarioTerminoValido(horaTermino)) {
+      Alert.alert('Erro', 'O horário final precisa ser maior que o horário inicial');
+      return false;
+    }
     if (!descricao.trim()) {
       Alert.alert('Erro', 'Informe a descrição do atendimento');
       return false;
