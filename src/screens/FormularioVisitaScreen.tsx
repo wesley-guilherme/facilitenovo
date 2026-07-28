@@ -347,14 +347,6 @@ export default function FormularioVisitaScreen() {
   const hora = formatarHoraDate(selectedDate);
 
   if (tipo === 'termino') {
-    if (horaInicio && !horarioTerminoValido(hora)) {
-      Alert.alert(
-        'Aviso',
-        'O hor\u00e1rio final precisa ser maior que o hor\u00e1rio inicial'
-      );
-      return;
-    }
-
     setHoraTermino(hora);
     return;
   }
@@ -366,14 +358,6 @@ export default function FormularioVisitaScreen() {
   const confirmarHoraIos = () => {
     const selectedDate = horaPickerTemp;
     const hora = formatarHoraDate(selectedDate);
-
-    if (tipoHoraAtual === 'termino' && horaInicio && !horarioTerminoValido(hora)) {
-      Alert.alert(
-        'Aviso',
-        'O hor\u00e1rio final precisa ser maior que o hor\u00e1rio inicial'
-      );
-      return;
-    }
 
     if (tipoHoraAtual === 'termino') {
       setHoraTermino(hora);

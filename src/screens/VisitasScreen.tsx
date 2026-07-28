@@ -116,6 +116,13 @@ type FormularioLote = {
 // Tipo para Empresa com dados agregados da última visita
 type EmpresaComUltimaVisita = EmpresaAvisoVisita;
 
+// Normaliza textos pesquisados para evitar filtro preso por espacos/acentos.
+const normalizarPesquisa = (valor?: string | null) =>
+  String(valor || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
 export default function VisitasScreen() {
   const navigation = useNavigation<VisitasScreenNavigationProp>(); 
   const [empresas, setEmpresas] = useState<EmpresaComUltimaVisita[]>([]);
@@ -180,11 +187,14 @@ const carregarDados = async () => {
     navigation.navigate('FormularioVisita', { empresa } as any);
   };
 
-  // Pesquisar empresas
-  const empresasFiltradas = empresas.filter(empresa =>
-    empresa.codigo_referencia?.toLowerCase().includes(pesquisa.toLowerCase()) ||
-    empresa.nome_fantasia?.toLowerCase().includes(pesquisa.toLowerCase())
-  );
+  // Pesquisar empresas sem alterar a lista base carregada do banco.
+  const termoPesquisa = normalizarPesquisa(pesquisa);
+  const empresasFiltradas = termoPesquisa
+    ? empresas.filter((empresa) =>
+        normalizarPesquisa(empresa.codigo_referencia).includes(termoPesquisa) ||
+        normalizarPesquisa(empresa.nome_fantasia).includes(termoPesquisa)
+      )
+    : empresas;
 
   // Agrupar empresas por data da última visita
   const agruparPorData = () => {
