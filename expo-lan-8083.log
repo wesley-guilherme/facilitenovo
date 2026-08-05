@@ -1,0 +1,43 @@
+
+> facilitenovo@1.0.0 start
+> expo start --host lan --port 8083 --clear
+
+Starting project at C:\Facilitenovo
+Starting Metro Bundler
+warning: Bundler cache is empty, rebuilding (this may take a minute)
+Waiting on http://localhost:8083
+Logs for your project will appear below.
+iOS .\index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS .\index.ts ▓░░░░░░░░░░░░░░░ 11.1% (27/81)
+iOS .\index.ts ▓▓░░░░░░░░░░░░░░ 15.4% ( 79/201)
+iOS .\index.ts ▓▓▓░░░░░░░░░░░░░ 24.1% (160/326)
+iOS .\index.ts ▓▓▓▓▓░░░░░░░░░░░ 35.7% (289/484)
+iOS .\index.ts ▓▓▓▓▓▓▓░░░░░░░░░ 49.7% (494/701)
+iOS .\index.ts ▓▓▓▓▓▓▓▓░░░░░░░░ 56.0% (591/823)
+iOS .\index.ts ▓▓▓▓▓▓▓▓▓░░░░░░░ 58.9% (745/971)
+iOS .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 75.5% ( 973/1120)
+iOS .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 79.6% (1037/1162)
+iOS .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 91.2% (1215/1278)
+iOS .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (1442/1443)
+iOS Bundled 54970ms index.ts (1452 modules)
+iOS .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (1452/1452)
+Android .\index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android .\index.ts ░░░░░░░░░░░░░░░░  4.0% ( 6/40)
+Android .\index.ts ▓░░░░░░░░░░░░░░░ 10.6% ( 29/107)
+Android .\index.ts ▓░░░░░░░░░░░░░░░ 10.6% ( 46/163)
+Android .\index.ts ▓░░░░░░░░░░░░░░░ 10.6% (103/350)
+Android .\index.ts ▓░░░░░░░░░░░░░░░ 11.8% (125/365)
+Android .\index.ts ▓▓▓░░░░░░░░░░░░░ 18.9% (187/433)
+Android .\index.ts ▓▓▓▓▓░░░░░░░░░░░ 35.4% (365/620)
+Android .\index.ts ▓▓▓▓▓▓▓▓░░░░░░░░ 52.8% (527/725)
+Android .\index.ts ▓▓▓▓▓▓▓▓▓░░░░░░░ 62.1% (619/787)
+Android .\index.ts ▓▓▓▓▓▓▓▓▓▓░░░░░░ 66.1% (705/867)
+Android .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 79.6% (879/991)
+Android .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 79.6% ( 924/1069)
+Android .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 79.6% ( 967/1110)
+Android .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 79.6% (1025/1157)
+Android .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 80.6% (1090/1214)
+Android .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 87.6% (1170/1250)
+Android .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 91.4% (1281/1351)
+Android .\index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 97.8% (1432/1448)
+Android Bundled 68645ms index.ts (1462 modules)
