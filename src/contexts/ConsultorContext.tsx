@@ -59,10 +59,6 @@ const carregarConsultor = async () => {
 
     const dados =
       await ConsultorRepository.carregar();
-    console.log(
-  '📋 Dados carregados do banco:',
-  dados
-);
     if (!dados) return;
 
     setConsultor({

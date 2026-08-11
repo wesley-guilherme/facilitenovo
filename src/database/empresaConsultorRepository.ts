@@ -35,21 +35,9 @@ async carregar(): Promise<EmpresaConsultorDB | null> {
       await db.getFirstAsync<EmpresaConsultorDB>(
         'SELECT * FROM empresa_consultor LIMIT 1'
       );
-
-    console.log(
-      '🏢 EMPRESA CONSULTOR NO BANCO:',
-      dados
-    );
-
     return dados;
 
   } catch (error) {
-
-    console.log(
-      '❌ ERRO SELECT EMPRESA CONSULTOR:',
-      error
-    );
-
     return null;
   }
 },
@@ -58,10 +46,6 @@ async carregar(): Promise<EmpresaConsultorDB | null> {
   async salvar(
     valores: any[]
   ) {
-
-    console.log(
-        '💾 Salvando empresa consultor...' 
-    )
    const resultado = 
     await db.runAsync(
       `UPDATE empresa_consultor SET
@@ -81,12 +65,6 @@ async carregar(): Promise<EmpresaConsultorDB | null> {
       WHERE id = '1'`,
       valores
     );
-
-    console.log(
-        '💾 Resultado UPDATE:',
-        resultado
-    );
-
     return resultado
   }
 };

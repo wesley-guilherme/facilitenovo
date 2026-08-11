@@ -621,18 +621,6 @@ const visita =
       });
 
       setShowFormularioFinal(true);
-
-      if (Platform.OS === 'web') {
-        return;
-      }
-      
-      Alert.alert(
-        'Sucesso',
-        formularioJaSalvo
-          ? 'Formulário atualizado com sucesso!'
-          : 'Formulário salvo com sucesso!',
-        [{ text: 'OK', onPress: () => setShowFormularioFinal(true) }]
-      );
     } catch (error) {
       console.error('Erro ao salvar visita:', error);
       Alert.alert('Erro', 'Não foi possível salvar a visita');

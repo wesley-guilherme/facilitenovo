@@ -62,12 +62,6 @@ export default function TextosPredefinidosScreen() {
 
       const textosDb =
         await TextosPredefinidosRepository.listar();
-
-      console.log(
-        '📝 Textos carregados:',
-        textosDb
-      );
-
       setTextos(textosDb);
 
     } catch (error) {

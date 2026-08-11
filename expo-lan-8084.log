@@ -1,9 +1,0 @@
-
-> facilitenovo@1.0.0 start
-> expo start --host lan --port 8084 --clear
-
-Starting project at C:\Facilitenovo
-Starting Metro Bundler
-warning: Bundler cache is empty, rebuilding (this may take a minute)
-Waiting on http://localhost:8084
-Logs for your project will appear below.

@@ -102,7 +102,6 @@ export const carregarDiasAviso = async () => {
     const dias = parseInt(config?.valor || '', 10);
     return Number.isFinite(dias) && dias > 0 ? dias : 30;
   } catch (error) {
-    console.log('Configuracoes nao encontradas, usando padrao 30 dias');
     return 30;
   }
 };

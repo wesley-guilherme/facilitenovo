@@ -12,18 +12,12 @@ export const resetDatabase = async () => {
 
   try {
     await db.execAsync(`PRAGMA foreign_keys = OFF`);
-
-    console.log('Removendo tabelas antigas...');
-
     await db.execAsync(`DROP TABLE IF EXISTS empresas`);
     await db.execAsync(`DROP TABLE IF EXISTS visitas`);
     await db.execAsync(`DROP TABLE IF EXISTS configuracoes`);
     await db.execAsync(`DROP TABLE IF EXISTS textos_predefinidos`);
     await db.execAsync(`DROP TABLE IF EXISTS consultor`);
     await db.execAsync(`DROP TABLE IF EXISTS empresa_consultor`);
-
-    console.log('Tabelas antigas removidas');
-
     await db.execAsync(`PRAGMA foreign_keys = ON`);
 
     await db.execAsync(`
@@ -164,8 +158,6 @@ export const resetDatabase = async () => {
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ['1', '', '', '', '', '', '', '', '', '', '', '', '', agora]
     );
-
-    console.log('Banco de dados recriado com sucesso!');
   } catch (error) {
     console.error('Erro ao recriar banco:', error);
   }

@@ -39,6 +39,20 @@ const STATUS_BAR_HEIGHT = StatusBar.currentHeight || 0;
 
 type ConfiguracoesScreenNavigationProp = DrawerNavigationProp<RootDrawerParamList, 'Configuracoes'>;
 
+type PastaArquivoBackup = 'logos' | 'perfis' | 'assinaturas';
+
+type CampoArquivoBackup = {
+  tabela: string;
+  campo: string;
+  pasta: PastaArquivoBackup;
+};
+
+type ArquivoBackup = {
+  pasta: PastaArquivoBackup;
+  nome: string;
+  base64: string;
+};
+
 // Dados das configurações
 // Valores padrao usados quando ainda nao ha configuracao salva.
 const CONFIG_INICIAL = {
@@ -76,6 +90,144 @@ const obterTabelasBackup = (incluirHistorico: boolean) => [
   ...TABELAS_CADASTRO_BACKUP,
   ...(incluirHistorico ? TABELAS_HISTORICO_BACKUP : []),
 ];
+
+const CAMPOS_ARQUIVOS_BACKUP: CampoArquivoBackup[] = [
+  { tabela: 'empresas', campo: 'logo', pasta: 'logos' },
+  { tabela: 'consultor', campo: 'foto', pasta: 'perfis' },
+  { tabela: 'empresa_consultor', campo: 'logo_pequena', pasta: 'logos' },
+  { tabela: 'empresa_consultor', campo: 'logo_media', pasta: 'logos' },
+  { tabela: 'visitas', campo: 'assinatura', pasta: 'assinaturas' },
+  { tabela: 'assinaturas', campo: 'assinatura', pasta: 'assinaturas' },
+];
+
+const documentoCancelado = (result: DocumentPicker.DocumentPickerResult) =>
+  result.canceled || (result as any).type === 'cancel';
+
+const uriArquivoLocal = (uri?: unknown): uri is string =>
+  typeof uri === 'string' &&
+  uri.trim() !== '' &&
+  uri.startsWith('file://');
+
+const obterNomeArquivoBackup = (uri: string, prefixo: string) => {
+  const nomeOriginal = decodeURIComponent(
+    uri.split('?')[0].split('/').pop() || `${prefixo}.jpg`
+  );
+
+  const nomeSeguro = nomeOriginal.replace(/[^a-zA-Z0-9._-]/g, '_');
+
+  return nomeSeguro || `${prefixo}.jpg`;
+};
+
+const anexarArquivoAoBackup = async (
+  arquivos: Record<string, ArquivoBackup>,
+  uri: string,
+  pasta: PastaArquivoBackup
+) => {
+  if (arquivos[uri]) {
+    return;
+  }
+
+  try {
+    const arquivo = new File(uri);
+
+    if (!arquivo.exists) {
+      return;
+    }
+
+    arquivos[uri] = {
+      pasta,
+      nome: obterNomeArquivoBackup(uri, pasta),
+      base64: await arquivo.base64(),
+    };
+  } catch (error) {
+    console.warn('Nao foi possivel adicionar arquivo ao backup:', error);
+  }
+};
+
+const anexarArquivosLocaisAoBackup = async (backupData: any) => {
+  const arquivos: Record<string, ArquivoBackup> = {};
+
+  for (const { tabela, campo, pasta } of CAMPOS_ARQUIVOS_BACKUP) {
+    const registros = backupData[tabela];
+
+    if (!Array.isArray(registros)) {
+      continue;
+    }
+
+    for (const registro of registros as Record<string, unknown>[]) {
+      const uri = registro[campo];
+
+      if (uriArquivoLocal(uri)) {
+        await anexarArquivoAoBackup(arquivos, uri, pasta);
+      }
+    }
+  }
+
+  backupData.__arquivos = arquivos;
+};
+
+const restaurarArquivosDoBackup = async (backupData: any) => {
+  const arquivos = backupData.__arquivos;
+  const mapaUris: Record<string, string> = {};
+
+  if (!arquivos || typeof arquivos !== 'object') {
+    return mapaUris;
+  }
+
+  for (const [uriOriginal, arquivoBackup] of Object.entries(arquivos) as [string, ArquivoBackup][]) {
+    try {
+      if (!arquivoBackup?.base64 || !arquivoBackup?.pasta) {
+        continue;
+      }
+
+      const pasta = new Directory(Paths.document, arquivoBackup.pasta);
+
+      if (!pasta.exists) {
+        pasta.create({ intermediates: true });
+      }
+
+      const nomeBase = obterNomeArquivoBackup(
+        arquivoBackup.nome || uriOriginal,
+        arquivoBackup.pasta
+      );
+      const destino = new File(
+        pasta,
+        `backup_${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${nomeBase}`
+      );
+
+      destino.write(arquivoBackup.base64, {
+        encoding: 'base64',
+      });
+
+      mapaUris[uriOriginal] = destino.uri;
+    } catch (error) {
+      console.warn('Nao foi possivel restaurar arquivo do backup:', error);
+    }
+  }
+
+  return mapaUris;
+};
+
+const aplicarUrisRestauradas = (
+  backupData: any,
+  mapaUris: Record<string, string>
+) => {
+  for (const { tabela, campo } of CAMPOS_ARQUIVOS_BACKUP) {
+    const registros = backupData[tabela];
+
+    if (!Array.isArray(registros)) {
+      continue;
+    }
+
+    for (const registro of registros as Record<string, unknown>[]) {
+      const uri = registro[campo];
+
+      if (typeof uri === 'string' && mapaUris[uri]) {
+        registro[campo] = mapaUris[uri];
+      }
+    }
+  }
+};
 
 // Insere um registro restaurado usando colunas dinamicas e parametros.
 const inserirRegistroBackup = async (
@@ -124,7 +276,6 @@ export default function ConfiguracoesScreen() {
         setDiasAviso(config.valor);
       }
     } catch (error) {
-      console.log('Erro ao carregar configurações:', error);
     }
   };
 
@@ -139,7 +290,6 @@ export default function ConfiguracoesScreen() {
       total = (result as any[])[0]?.total || 0;
     } catch (tableError) {
       // Tabela ainda não existe - ignorar
-      console.log('Tabela visitas ainda não criada');
       total = 0;
     }
     setQuantidadeFormularios(total);
@@ -219,6 +369,8 @@ export default function ConfiguracoesScreen() {
           backupData[tabela] = [];
         }
       }
+
+      await anexarArquivosLocaisAoBackup(backupData);
       
       // 2. Criar arquivo JSON com os dados
       const jsonString = JSON.stringify(backupData, null, 2);
@@ -234,7 +386,7 @@ export default function ConfiguracoesScreen() {
         return;
       }
       
-      // 4. Compartilhar o arquivo
+      // 4. Compartilhar o arquivo. O Expo nao informa se o usuario salvou ou cancelou.
       await Sharing.shareAsync(backupPath, {
         mimeType: 'application/json',
         dialogTitle: 'Salvar Backup - FACILITE',
@@ -244,7 +396,6 @@ export default function ConfiguracoesScreen() {
       // 5. Limpar arquivo temporário
       await backupFile.delete();
       
-      Alert.alert('Backup concluído', 'Os dados foram exportados com sucesso!');
       
     } catch (error) {
       console.error('Erro ao fazer backup:', error);
@@ -264,12 +415,17 @@ export default function ConfiguracoesScreen() {
         copyToCacheDirectory: true,
       });
       
-      if (result.canceled) {
+      if (documentoCancelado(result)) {
         setLoading(false);
         return;
       }
       
-      const arquivoSelecionado = result.assets[0];
+      const arquivoSelecionado = result.assets?.[0];
+
+      if (!arquivoSelecionado) {
+        setLoading(false);
+        return;
+      }
       
       // 2. Ler o conteúdo do arquivo
       const arquivo = new File(arquivoSelecionado.uri);
@@ -287,6 +443,9 @@ export default function ConfiguracoesScreen() {
             style: 'destructive',
             onPress: async () => {
               try {
+                const mapaUrisRestauradas = await restaurarArquivosDoBackup(backupData);
+                aplicarUrisRestauradas(backupData, mapaUrisRestauradas);
+
                 await db.execAsync('PRAGMA foreign_keys = OFF');
                 await db.execAsync('BEGIN TRANSACTION');
 

@@ -67,7 +67,6 @@ export default function EmpresasScreen() {
   // Carregar empresas do banco de dados
 // Carrega empresas nao excluidas do banco de dados.
 const carregarEmpresas = async () => {
-  console.log('📋 Carregando empresas...');
   setLoading(true);
   try {
     let empresasDb: Empresa[] = [];
@@ -76,12 +75,8 @@ const carregarEmpresas = async () => {
         'SELECT * FROM empresas WHERE deleted_at IS NULL ORDER BY nome_fantasia ASC'
       );
       empresasDb = result as Empresa[];
-
-console.log('📋 Empresas encontradas:', empresasDb.length);
-
     } catch (tableError) {
       // Tabela ainda não existe - ignorar silenciosamente
-       console.log('⚠️ Erro ao consultar tabela:', tableError);
       empresasDb = [];
     }
     setEmpresas(empresasDb);
@@ -97,7 +92,6 @@ console.log('📋 Empresas encontradas:', empresasDb.length);
   // Recarrega a lista quando a tela ganhar foco.
   useFocusEffect(
     useCallback(() => {
-      console.log('🔄 EmpresasScreen ganhou foco');
       carregarEmpresas();
     }, [])
   );
@@ -140,7 +134,6 @@ console.log('📋 Empresas encontradas:', empresasDb.length);
 
   // Navega para edição ao clicar na seta
   const handleEditarPress = (empresa: Empresa) => {
-    console.log('ID enviado para edição:', empresa.id);
     navigation.navigate('EditarEmpresa', { empresa });
   };
 

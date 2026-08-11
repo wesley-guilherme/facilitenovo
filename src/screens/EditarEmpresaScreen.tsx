@@ -98,9 +98,6 @@ export default function EditarEmpresaScreen() {
   
   // Recebe os dados da empresa via parâmetro de navegação
   const empresa = (route.params as any)?.empresa as EmpresaData;
-  console.log('📦 Empresa recebida para edição:', empresa.id);
-  console.log('📝 Nome recebido:', empresa.nome_fantasia);
-  
   // Refs para os inputs
   const scrollViewRef = useRef<ScrollView>(null);
   const nomeRef = useRef<TextInput>(null);
@@ -129,9 +126,6 @@ const [desativado, setDesativado] = useState(false);
 
 useEffect(() => {
   if (!empresa) return;
-
-  console.log('🔄 Atualizando formulário:', empresa.id);
-
   setLogo(empresa.logo || null);
   setNomeFantasia(empresa.nome_fantasia || '');
   setProprietario(empresa.proprietario || '');
@@ -264,12 +258,6 @@ const handleSelecionarLogo = async () => {
       }
 
       setLogo(caminhoFinal);
-
-      console.log(
-        '🏢 Logo salva em:',
-        caminhoFinal
-      );
-
       setLogo(caminhoFinal);
 
     } catch (error) {
@@ -455,9 +443,6 @@ const handleExcluirLogo = () => {
      await EmpresaRepository.atualizarEmpresa(
           valoresUpdate
         ); 
-
-      console.log('✅ 7 - UPDATE executado com sucesso!');
-
       if (Platform.OS === 'web') {
         navigation.navigate('Empresas');
         return;

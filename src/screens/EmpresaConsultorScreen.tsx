@@ -203,12 +203,6 @@ const handleSelecionarImagem = async (
         await salvarLogo(
           result.assets[0].uri
         );
-
-      console.log(
-        '🏢 Logo salva em:',
-        caminhoFinal
-      );
-
       if (tipo === 'pequena') {
 
         if (logoPequena) {
@@ -371,11 +365,6 @@ const handleExcluirImagem = (
   await EmpresaConsultorRepository.salvar(
     valoresEmpresa
   );
-
-  console.log(
-    '✅ Empresa consultor salva no banco'
-  );  
-    
     atualizarEmpresa ({
       logoPequena,
       logoMedia,

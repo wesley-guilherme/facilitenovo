@@ -53,9 +53,6 @@ export const initDatabase = async () => {
     await db.execAsync(`
       PRAGMA foreign_keys = ON;
     `);
-
-    console.log('✅ Foreign Keys habilitado');
-
     // Verificar se a tabela empresas já existe
     try {
       const tableInfo = await db.getAllAsync(
@@ -71,12 +68,9 @@ export const initDatabase = async () => {
           ALTER TABLE empresas
           ADD COLUMN estado TEXT DEFAULT 'SP'
         `);
-
-        console.log('✅ Coluna estado adicionada');
       }
 
     } catch (error) {
-      console.log('Tabela empresas ainda não existe');
     }
 
     // ==========================
@@ -117,8 +111,6 @@ export const initDatabase = async () => {
         ALTER TABLE empresas
         ADD COLUMN deleted_at TEXT
       `);
-
-      console.log('Coluna deleted_at adicionada em empresas');
     }
 
     const indicesEmpresas = await db.getAllAsync(
@@ -152,6 +144,8 @@ export const initDatabase = async () => {
     if (possuiUniqueAntigoNoCodigo) {
       await db.execAsync(`
         PRAGMA foreign_keys = OFF;
+
+        DROP TABLE IF EXISTS empresas_nova;
 
         CREATE TABLE IF NOT EXISTS empresas_nova (
           id TEXT PRIMARY KEY,
@@ -217,8 +211,6 @@ export const initDatabase = async () => {
 
         PRAGMA foreign_keys = ON;
       `);
-
-      console.log('Restricao UNIQUE antiga removida de empresas.codigo_referencia');
     }
 
     await db.execAsync(`
@@ -278,11 +270,6 @@ export const initDatabase = async () => {
       ALTER TABLE visitas
       ADD COLUMN status TEXT DEFAULT 'RASCUNHO'
     `);
-
-    console.log(
-      '✅ Coluna status adicionada em visitas'
-    );
-
   }
 
   if (!possuiConsultor) {
@@ -291,11 +278,6 @@ export const initDatabase = async () => {
       ALTER TABLE visitas
       ADD COLUMN consultor_id TEXT
     `);
-
-    console.log(
-      'Coluna consultor_id adicionada em visitas'
-    );
-
   }
 
   if (!possuiProtocolo) {
@@ -304,19 +286,9 @@ export const initDatabase = async () => {
       ALTER TABLE visitas
       ADD COLUMN protocolo_atendimento TEXT
     `);
-
-    console.log(
-      'Coluna protocolo_atendimento adicionada em visitas'
-    );
-
   }
 
 } catch (error) {
-
-  console.log(
-    'Tabela visitas ainda não existe'
-  );
-
 }
 
     // ==========================
@@ -412,19 +384,7 @@ if (!possuiBairroEmpresaConsultor) {
     ALTER TABLE empresa_consultor
     ADD COLUMN bairro TEXT DEFAULT ''
   `);
-
-  console.log('Coluna bairro adicionada em empresa_consultor');
 }
-
-const textoExistente =
-  await db.getFirstAsync(
-    'SELECT id FROM textos_predefinidos LIMIT 1'
-  );
-
-console.log(
-  '📝 Primeiro texto:',
-  textoExistente
-);
 
     // Configuração padrão
     const configExist = await db.getAllAsync(
@@ -443,7 +403,6 @@ console.log(
           new Date().toISOString()
         ]
       );  
-      console.log('✅ Configuração padrão criada');
     }
   
 // Verifica se já existe consultor
@@ -474,8 +433,6 @@ console.log(
           new Date().toISOString()
         ]
       );
-
-      console.log('✅ Registro inicial do consultor criado');
     }
 
   const empresaConsultorExistente =
@@ -519,10 +476,6 @@ if (!empresaConsultorExistente) {
       new Date().toISOString()
     ]
   );
-
-  console.log(
-    '✅ Registro inicial empresa_consultor criado'
-  );
 }
 
 // Remove massa de teste antiga que possa ter ficado gravada no banco local.
@@ -538,31 +491,6 @@ await db.runAsync(
   `DELETE FROM empresas
    WHERE id LIKE 'seed-empresa-%'`
 );
-
-const empresaConsultorDados =
-  await db.getAllAsync(
-    'SELECT * FROM empresa_consultor'
-  );
-
-console.log(
-  '🏢 TODOS EMPRESA_CONSULTOR:',
-  JSON.stringify(
-    empresaConsultorDados,
-    null,
-    2
-  )
-);
-
-const tabelas = await db.getAllAsync(
-  "SELECT name FROM sqlite_master WHERE type='table'"
-);
-
-console.log(
-  '📋 TABELAS DO BANCO:',
-  tabelas
-);
-
-    console.log('✅ Banco inicializado com sucesso');
 
   } catch (error) {
     console.error('❌ Erro ao inicializar banco:', error);

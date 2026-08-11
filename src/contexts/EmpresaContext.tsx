@@ -93,12 +93,6 @@ export function EmpresaProvider({
 
       const dados =
         await EmpresaConsultorRepository.carregar();
-
-      console.log(
-        '🏢 Dados empresa carregados:',
-        dados
-      );
-
       if (!dados) return;
 
       setEmpresa({

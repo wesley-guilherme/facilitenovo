@@ -231,12 +231,6 @@ const handleSelecionarLogo = async () => {
       if (logoAntiga) {
         await excluirImagem(logoAntiga);
       }
-
-      console.log(
-        '🏢 Logo salva em:',
-        caminhoFinal
-      );
-
       setLogo(caminhoFinal);
 
     } catch (error) {
@@ -316,7 +310,6 @@ const handleExcluirLogo = () => {
     });
     
     if (nomeError || proprietarioError || cidadeError || estadoError || enderecoError || numeroError || emailError || celularError || codigoError) {
-      console.log('🔴 3 - Erro de validação');
       Alert.alert('Erro', 'Preencha todos os campos corretamente');
       return;
     }

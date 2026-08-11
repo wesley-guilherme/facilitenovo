@@ -180,11 +180,6 @@ const handleSelecionarFoto = async () => {
         await salvarPerfil(
           result.assets[0].uri
         );
-
-      console.log(
-        '📸 Foto salva em:',
-        caminhoFinal
-      );
       setFoto(caminhoFinal);
 
       if (fotoAntiga) {
@@ -233,7 +228,6 @@ const handleSelecionarFoto = async () => {
           text: 'Excluir', 
           style: 'destructive',
           onPress: () => {
-            console.log('Consultor excluído');
             Alert.alert(
               'Sucesso',
               'Consultor excluído com sucesso!',
@@ -280,8 +274,6 @@ const handleSelecionarFoto = async () => {
       await ConsultorRepository.salvar(
         valoresConsultor
       );
-      console.log('✅ Consultor salvo no banco');
-
       atualizarConsultor({
         nome,
         email,

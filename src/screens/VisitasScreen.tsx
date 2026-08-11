@@ -161,7 +161,6 @@ const carregarDados = async () => {
       const result = await db.getAllAsync('SELECT * FROM visitas ORDER BY data_visita DESC');
       visitasDb = result as Visita[];
     } catch (tableError) {
-      console.log('Tabela visitas não encontrada ou vazia');
       visitasDb = [];
     }
 
