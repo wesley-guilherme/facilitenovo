@@ -1,0 +1,8 @@
+DriverVersion: 31.0.101.2127
+DriverDate: 11-13-2023
+DeviceID: PCI\VEN_8086&DEV_3EA0&SUBSYS_08CA1028&REV_02
+AdapterVendorID: 0x8086
+AdapterDeviceID: 0x3ea0
+AdapterSubsysID: 0x08ca1028
+DeviceKey: System\CurrentControlSet\Control\Video\{2C10F7B8-80B7-11ED-A407-9FE757ECBD6C}\0000
+DeviceString: Intel(R) UHD Graphics 620
