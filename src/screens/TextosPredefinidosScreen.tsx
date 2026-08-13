@@ -1,14 +1,3 @@
-/**
- * TELA: TextosPredefinidosScreen
- * 
- * FUNÇÃO:
- * Gerencia textos predefinidos para uso rápido em formulários.
- * - Lista textos salvos (apenas o texto)
- * - Adicionar novo texto (FAB)
- * - Editar texto (clique no card)
- * - Excluir texto (ícone de lixeira)
- */
-
 import React, { useState, useCallback } from 'react';
 import {
   View,
@@ -31,6 +20,7 @@ import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
 import { RootDrawerParamList } from '../types/navigation';
 import { TextosPredefinidosRepository } from '../database/textosPredefinidosRepository';
+import { LIMITES_CAMPOS } from '../constants/limitesCampos';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 const STATUS_BAR_HEIGHT = StatusBar.currentHeight || 0;
@@ -284,11 +274,15 @@ try {
               multiline
               numberOfLines={5}
               textAlignVertical="top"
+              maxLength={LIMITES_CAMPOS.textoPredefinido}
               value={formTexto}
               onChangeText={setFormTexto}
               autoFocus={true}
             />
-            
+            <Text style={styles.characterCounter}>
+              {formTexto.length}/{LIMITES_CAMPOS.textoPredefinido}
+            </Text>
+
             <View style={styles.modalButtons}>
               <TouchableOpacity
                 style={[styles.modalButton, styles.modalButtonCancel]}
@@ -481,6 +475,12 @@ const styles = StyleSheet.create({
     color: '#1A1A1A',
     minHeight: 120,
     textAlignVertical: 'top',
+  },
+  characterCounter: {
+    marginTop: 4,
+    alignSelf: 'flex-end',
+    fontSize: 12,
+    color: '#8A94A6',
   },
   modalButtons: {
     flexDirection: 'row',

@@ -17,6 +17,7 @@ import {
 
 import TextoPredefinidoModal
 from './TextoPredefinidoModal';
+import { LIMITES_CAMPOS } from '../../constants/limitesCampos';
 
 type Props = {
   value: string;
@@ -46,13 +47,16 @@ export default function CampoDescricao({
 
     if (!textoAtual) {
 
-      onChange(textoSelecionado);
+      onChange(textoSelecionado.slice(0, LIMITES_CAMPOS.descricaoAtendimento));
 
       return;
     }
 
     onChange(
-      `${textoAtual}\n${textoSelecionado}`
+      `${textoAtual}\n${textoSelecionado}`.slice(
+        0,
+        LIMITES_CAMPOS.descricaoAtendimento
+      )
     );
 
   }
@@ -85,12 +89,16 @@ export default function CampoDescricao({
         ref={inputRef}
         multiline
         numberOfLines={8}
+        maxLength={LIMITES_CAMPOS.descricaoAtendimento}
         value={value}
         onChangeText={onChange}
         onFocus={onFocus}
         placeholder="Descreva os serviços executados..."
         style={styles.input}
       />
+      <Text style={styles.characterCounter}>
+        {value.length}/{LIMITES_CAMPOS.descricaoAtendimento}
+      </Text>
 
       <TextoPredefinidoModal
         visible={modalVisible}
@@ -141,6 +149,12 @@ const styles =
       padding: 15,
       minHeight: 180,
       textAlignVertical: 'top',
+    },
+    characterCounter: {
+      marginTop: 4,
+      alignSelf: 'flex-end',
+      fontSize: 12,
+      color: '#8A94A6',
     },
 
 });

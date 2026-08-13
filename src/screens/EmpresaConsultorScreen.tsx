@@ -1,21 +1,3 @@
-/**
- * TELA: EmpresaConsultorScreen
- * 
- * FUNÇÃO:
- * Permite cadastrar/editar os dados da empresa do consultor:
- * - Logo Pequena (upload)
- * - Logo Média (upload - marca d'água)
- * - Nome da Empresa
- * - Endereço
- * - Número
- * - Cidade
- * - Estado
- * - Celular (máscara (99)-99999-9999)
- * - Telefone (máscara (99)-9999-9999)
- * - E-mail
- * - Mensagem do Formulário
- */
-
 import React, { useState, useRef } from 'react';
 import {
   View,
@@ -44,6 +26,7 @@ import { DrawerNavigationProp } from '@react-navigation/drawer';
 import { RootDrawerParamList } from '../types/navigation';
 import { useEmpresa } from '../contexts/EmpresaContext';
 import * as ImagePicker from 'expo-image-picker';
+import { LIMITES_CAMPOS } from '../constants/limitesCampos';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 const STATUS_BAR_HEIGHT = StatusBar.currentHeight || 0;
@@ -492,6 +475,7 @@ const handleExcluirImagem = (
                   style={[styles.input, errors.nome ? styles.inputError : null]}
                   placeholder="Digite o nome da empresa"
                   placeholderTextColor="#ADB5BD"
+                  maxLength={LIMITES_CAMPOS.nomeFantasia}
                   value={nome}
                   returnKeyType="next"
                   onSubmitEditing={() => enderecoRef.current?.focus()}
@@ -512,6 +496,7 @@ const handleExcluirImagem = (
                     style={[styles.input, errors.endereco ? styles.inputError : null]}
                     placeholder="Rua, Avenida..."
                     placeholderTextColor="#ADB5BD"
+                    maxLength={LIMITES_CAMPOS.endereco}
                     value={endereco}
                     onChangeText={(text) => {
                       setEndereco(text);
@@ -531,6 +516,7 @@ const handleExcluirImagem = (
                     placeholder="Número"
                     placeholderTextColor="#ADB5BD"
                     keyboardType="numeric"
+                    maxLength={LIMITES_CAMPOS.numero}
                     value={numero}
                     onChangeText={(text) => {
                       setNumero(text);
@@ -551,6 +537,7 @@ const handleExcluirImagem = (
                   style={[styles.input, errors.bairro ? styles.inputError : null]}
                   placeholder="Bairro"
                   placeholderTextColor="#ADB5BD"
+                  maxLength={LIMITES_CAMPOS.cidade}
                   value={bairro}
                   onChangeText={(text) => {
                     setBairro(text);
@@ -571,6 +558,7 @@ const handleExcluirImagem = (
                     style={[styles.input, errors.cidade ? styles.inputError : null]}
                     placeholder="Cidade"
                     placeholderTextColor="#ADB5BD"
+                    maxLength={LIMITES_CAMPOS.cidade}
                     value={cidade}
                     onChangeText={(text) => {
                       setCidade(text);
@@ -590,7 +578,7 @@ const handleExcluirImagem = (
                     placeholder="UF"
                     placeholderTextColor="#ADB5BD"
                     autoCapitalize="characters"
-                    maxLength={2}
+                    maxLength={LIMITES_CAMPOS.estado}
                     value={estado}
                     onChangeText={(text) => {
                       setEstado(text.toUpperCase());
@@ -613,6 +601,7 @@ const handleExcluirImagem = (
                     placeholder="(99)-99999-9999"
                     placeholderTextColor="#ADB5BD"
                     keyboardType="numeric"
+                    maxLength={LIMITES_CAMPOS.celularFormatado}
                     value={celular}
                     onChangeText={handleCelularChange}
                     returnKeyType="next"
@@ -629,6 +618,7 @@ const handleExcluirImagem = (
                     placeholder="(99)-9999-9999"
                     placeholderTextColor="#ADB5BD"
                     keyboardType="numeric"
+                    maxLength={LIMITES_CAMPOS.telefoneFormatado}
                     value={telefone}
                     onChangeText={handleTelefoneChange}
                     returnKeyType="next"
@@ -648,6 +638,7 @@ const handleExcluirImagem = (
                   placeholderTextColor="#ADB5BD"
                   keyboardType="email-address"
                   autoCapitalize="none"
+                  maxLength={LIMITES_CAMPOS.email}
                   value={email}
                   onChangeText={(text) => {
                     setEmail(text);
@@ -670,6 +661,7 @@ const handleExcluirImagem = (
                   multiline
                   numberOfLines={4}
                   textAlignVertical="top"
+                  maxLength={LIMITES_CAMPOS.mensagemFormulario}
                   value={mensagemFormulario}
                   onChangeText={setMensagemFormulario}
                   onFocus={rolarParaMensagem}
@@ -677,6 +669,9 @@ const handleExcluirImagem = (
                   onSubmitEditing={Keyboard.dismiss}
                   blurOnSubmit
                 />
+                <Text style={styles.characterCounter}>
+                  {mensagemFormulario.length}/{LIMITES_CAMPOS.mensagemFormulario}
+                </Text>
               </View>
             </View>
           </ScrollView>
@@ -845,6 +840,12 @@ const styles = StyleSheet.create({
     color: '#1A1A1A',
     minHeight: 100,
     textAlignVertical: 'top',
+  },
+  characterCounter: {
+    marginTop: 4,
+    alignSelf: 'flex-end',
+    fontSize: 12,
+    color: '#8A94A6',
   },
   errorText: {
     fontSize: 11,

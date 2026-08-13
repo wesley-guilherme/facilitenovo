@@ -1,21 +1,3 @@
-/**
- * TELA: CadastroEmpresaScreen
- * 
- * FUNÇÃO:
- * Permite cadastrar uma nova empresa com:
- * - Logo (opcional, com opção de excluir)
- * - Nome Fantasia (obrigatório)
- * - Proprietário (obrigatório)
- * - Cidade (obrigatório)
- * - Estado (obrigatório)
- * - Endereço (obrigatório)
- * - Número (obrigatório)
- * - E-mail (obrigatório, formato válido)
- * - Celular (obrigatório, formato (99)-99999-9999)
- * - Código de Referência (obrigatório, apenas números)
- * - Anotações (opcional)
- */
-
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -37,6 +19,7 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmpresaRepository } from '../database/empresaRepository';
+import { LIMITES_CAMPOS } from '../constants/limitesCampos';
 
 import {
   validarNomeFantasia,
@@ -456,6 +439,7 @@ const valoresInsert = [
                   style={[styles.input, errors.nomeFantasia ? styles.inputError : null]}
                   placeholder="Digite o nome fantasia da empresa"
                   placeholderTextColor="#ADB5BD"
+                  maxLength={LIMITES_CAMPOS.nomeFantasia}
                   value={nomeFantasia}
                   onChangeText={(text) => {
                     setNomeFantasia(text);
@@ -478,6 +462,7 @@ const valoresInsert = [
                   style={[styles.input, errors.proprietario ? styles.inputError : null]}
                   placeholder="Digite o nome do proprietário"
                   placeholderTextColor="#ADB5BD"
+                  maxLength={LIMITES_CAMPOS.proprietario}
                   value={proprietario}
                   onChangeText={(text) => {
                     setProprietario(text);
@@ -502,6 +487,7 @@ const valoresInsert = [
                     style={[styles.input, errors.cidade ? styles.inputError : null]}
                     placeholder="Digite a cidade"
                     placeholderTextColor="#ADB5BD"
+                    maxLength={LIMITES_CAMPOS.cidade}
                     value={cidade}
                     onChangeText={(text) => {
                       setCidade(text);
@@ -524,7 +510,7 @@ const valoresInsert = [
                     placeholder="UF (ex: BA)"
                     placeholderTextColor="#ADB5BD"
                     autoCapitalize="characters"
-                    maxLength={2}
+                    maxLength={LIMITES_CAMPOS.estado}
                     value={estado}
                     onChangeText={(text) => {
                       const uf = formatarUF(text);
@@ -552,6 +538,7 @@ const valoresInsert = [
                   style={[styles.input, errors.endereco ? styles.inputError : null]}
                   placeholder="Digite o endereço (rua, avenida...)"
                   placeholderTextColor="#ADB5BD"
+                  maxLength={LIMITES_CAMPOS.endereco}
                   value={endereco}
                   onChangeText={(text) => {
                     setEndereco(text);
@@ -576,6 +563,7 @@ const valoresInsert = [
                     placeholder="Número do endereço"
                     placeholderTextColor="#ADB5BD"
                     keyboardType="numeric"
+                    maxLength={LIMITES_CAMPOS.numero}
                     value={numero}
                     onChangeText={(text) => {
                       setNumero(text);
@@ -602,6 +590,7 @@ const valoresInsert = [
                   placeholderTextColor="#ADB5BD"
                   keyboardType="email-address"
                   autoCapitalize="none"
+                  maxLength={LIMITES_CAMPOS.email}
                   value={email}
                   onChangeText={(text) => {
                     setEmail(text);
@@ -625,6 +614,7 @@ const valoresInsert = [
                   placeholder="(99)-99999-9999"
                   placeholderTextColor="#ADB5BD"
                   keyboardType="numeric"
+                  maxLength={LIMITES_CAMPOS.celularFormatado}
                   value={celular}
                   onChangeText={handleCelularChange}
                   returnKeyType="next"
@@ -646,6 +636,7 @@ const valoresInsert = [
                   placeholder="Digite apenas números"
                   placeholderTextColor="#ADB5BD"
                   keyboardType="numeric"
+                  maxLength={LIMITES_CAMPOS.codigoReferencia}
                   value={codigoReferencia}
                   onChangeText={handleCodigoChange}
                   returnKeyType="next"

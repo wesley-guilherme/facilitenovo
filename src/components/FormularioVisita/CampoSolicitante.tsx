@@ -14,6 +14,8 @@ import {
   StyleSheet,
 } from 'react-native';
 
+import { LIMITES_CAMPOS } from '../../constants/limitesCampos';
+
 type Props = {
   value: string;
   onChange: (texto: string) => void;
@@ -42,6 +44,7 @@ export default function CampoSolicitante({
         style={styles.input}
         placeholder="Nome do solicitante"
         placeholderTextColor="#999"
+        maxLength={LIMITES_CAMPOS.solicitante}
         value={value}
         onChangeText={onChange}
         onFocus={onFocus}

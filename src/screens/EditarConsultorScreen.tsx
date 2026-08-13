@@ -1,19 +1,3 @@
-/**
- * TELA: EditarConsultorScreen
- * 
- * FUNÇÃO:
- * Permite editar os dados de um consultor existente:
- * - Foto (opcional, com opção de excluir)
- * - Nome (obrigatório, apenas letras)
- * - Email (obrigatório, formato válido)
- * - WhatsApp (obrigatório, formato (99)-99999-9999)
- * - Rota (obrigatório)
- * - Excluir Cadastro (botão de ação)
- * 
- * OBS: O campo "Desativar Cadastro" foi removido, pois o consultor
- * precisa estar sempre ativo no sistema.
- */
-
 import React, { useState, useRef } from 'react';
 import {
   View,
@@ -39,6 +23,7 @@ import { useConsultor } from '../contexts/ConsultorContext';
 import * as ImagePicker from 'expo-image-picker';
 import { ConsultorRepository } from '../database/consultorRepository';
 import { salvarPerfil, excluirImagem } from '../services/imageService';
+import { LIMITES_CAMPOS } from '../constants/limitesCampos';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 const STATUS_BAR_HEIGHT = StatusBar.currentHeight || 0;
@@ -372,6 +357,7 @@ const handleSelecionarFoto = async () => {
                   style={[styles.input, errors.nome ? styles.inputError : null]}
                   placeholder="Digite o nome completo"
                   placeholderTextColor="#ADB5BD"
+                  maxLength={LIMITES_CAMPOS.nomeConsultor}
                   value={nome}
                   onChangeText={(text) => {
                     setNome(text);
@@ -397,6 +383,7 @@ const handleSelecionarFoto = async () => {
                   placeholderTextColor="#ADB5BD"
                   keyboardType="email-address"
                   autoCapitalize="none"
+                  maxLength={LIMITES_CAMPOS.email}
                   value={email}
                   onChangeText={(text) => {
                     setEmail(text);
@@ -421,6 +408,7 @@ const handleSelecionarFoto = async () => {
                   placeholder="(99)-99999-9999"
                   placeholderTextColor="#ADB5BD"
                   keyboardType="numeric"
+                  maxLength={LIMITES_CAMPOS.celularFormatado}
                   value={whatsapp}
                   onChangeText={handleWhatsAppChange}
                   returnKeyType="next"
@@ -442,6 +430,7 @@ const handleSelecionarFoto = async () => {
                   style={[styles.input, errors.rota ? styles.inputError : null]}
                   placeholder="Digite a rota do consultor"
                   placeholderTextColor="#ADB5BD"
+                  maxLength={LIMITES_CAMPOS.rota}
                   value={rota}
                   onChangeText={(text) => {
                     setRota(text);

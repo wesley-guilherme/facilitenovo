@@ -1,15 +1,3 @@
-/**
- * TELA: NovaVisitaScreen
- * 
- * FUNÇÃO:
- * Formulário para registrar uma nova visita
- * - Aba 1: Informações da visita
- * - Aba 2: Assinatura digital
- * - Busca de empresas
- * - Textos predefinidos
- * - Validações e regras de negócio
- */
-
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   View,
@@ -40,6 +28,7 @@ import CampoData from '../components/FormularioVisita/CampoData';
 import CampoHorario from '../components/FormularioVisita/CampoHorario';
 import CampoDescricao from '../components/FormularioVisita/CampoDescricao';
 import FormularioAssinadoPreview from '../components/FormularioVisita/FormularioAssinadoPreview';
+import { LIMITES_CAMPOS } from '../constants/limitesCampos';
 import type { EmpresaDB } from '../database/empresaRepository';
 import { db } from '../database/initDatabase'
 import { VisitasRepository, VisitaDB } from '../database/VisitasRepository';
@@ -1037,6 +1026,7 @@ const visita =
           onFocus={() => scrollInfoParaCampo(220)}
           placeholder="Numero do protocolo, se houver"
           placeholderTextColor="#ADB5BD"
+          maxLength={LIMITES_CAMPOS.protocoloAtendimento}
           value={protocoloAtendimento}
           onChangeText={setProtocoloAtendimento}
           returnKeyType="next"
