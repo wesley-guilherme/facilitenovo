@@ -13,6 +13,9 @@ tmp/
 # Native
 .kotlin/
 *.orig.*
+*.apk
+*.aab
+/output/apk/
 *.jks
 *.p8
 *.p12

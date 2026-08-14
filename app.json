@@ -1,24 +1,26 @@
 {
   "expo": {
-    "name": "Facilitenovo",
-    "slug": "Facilitenovo",
-    "version": "1.0.0",
+    "name": "Facilite",
+    "slug": "facilite",
+    "version": "1.0.3",
     "orientation": "default",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/icon-facilite-v3.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/icon-facilite-v3.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#2463EB"
     },
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "package": "com.wesleyguilherme.facilite",
+      "versionCode": 4,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/icon-facilite-v3.png",
+        "backgroundColor": "#2463EB"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
@@ -30,6 +32,12 @@
       "expo-sqlite",
       "react-native-cloud-storage",
       "@react-native-community/datetimepicker"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d4471783-94f1-49ba-91ad-808d06da986a"
+      }
+    },
+    "owner": "wesley_guilherme"
   }
 }
