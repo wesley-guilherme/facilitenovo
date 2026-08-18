@@ -1,3 +1,11 @@
+/**
+ * TELA: EditarEmpresaScreen
+ *
+ * FUNCAO:
+ * Permite editar, ativar/desativar e excluir uma empresa atendida,
+ * mantendo validacoes de cadastro e controle da logomarca.
+ */
+
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import {
   View,
@@ -79,7 +87,8 @@ export default function EditarEmpresaScreen() {
   
   // Recebe os dados da empresa via parâmetro de navegação
   const empresa = (route.params as any)?.empresa as EmpresaData;
-  // Refs para os inputs
+
+  // Refs para controlar foco, scroll e tecla "proximo".
   const scrollViewRef = useRef<ScrollView>(null);
   const nomeRef = useRef<TextInput>(null);
   const proprietarioRef = useRef<TextInput>(null);
@@ -92,6 +101,7 @@ export default function EditarEmpresaScreen() {
   const codigoRef = useRef<TextInput>(null);
   const anotacoesRef = useRef<TextInput>(null);
 
+// Estados principais do cadastro que esta sendo editado.
 const [logo, setLogo] = useState<string | null>(null);
 const [nomeFantasia, setNomeFantasia] = useState('');
 const [proprietario, setProprietario] = useState('');

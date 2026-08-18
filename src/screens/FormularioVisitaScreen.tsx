@@ -1,3 +1,15 @@
+/**
+ * TELA: FormularioVisitaScreen
+ *
+ * FUNCAO:
+ * Controla o formulario unico de visita da empresa atendida:
+ * - Dados da visita
+ * - Seletor de data/hora
+ * - Textos predefinidos
+ * - Assinatura do cliente
+ * - Preview e compartilhamento em PDF/PNG
+ */
+
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   View,
@@ -53,6 +65,8 @@ export default function FormularioVisitaScreen() {
   const insets = useSafeAreaInsets();
   const { consultor } = useConsultor();
   const { empresa: empresaConsultor } = useEmpresa();
+
+  // Ajusta a assinatura ao tamanho e orientacao atual da tela.
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const telaEmPaisagem = windowWidth > windowHeight;
   const chaveAssinatura = telaEmPaisagem
@@ -114,6 +128,7 @@ export default function FormularioVisitaScreen() {
     }
   }, [route.params?.empresa]);
 
+  // Converte a data do app para o formato persistido no banco.
   const formatarDataBanco = (data: Date) => {
     const ano = data.getFullYear();
     const mes = String(data.getMonth() + 1).padStart(2, '0');
@@ -122,6 +137,7 @@ export default function FormularioVisitaScreen() {
     return `${ano}-${mes}-${dia}`;
   };
 
+  // Valida datas digitadas manualmente no web antes de salvar.
   const obterDataDigitadaValida = () => {
     const dataNormalizada = dataVisita.trim();
     const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dataNormalizada);

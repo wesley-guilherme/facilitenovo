@@ -1,3 +1,11 @@
+/**
+ * TELA: CadastroEmpresaScreen
+ *
+ * FUNCAO:
+ * Permite cadastrar uma nova empresa atendida, validando dados obrigatorios,
+ * codigo de referencia e logomarca opcional.
+ */
+
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,

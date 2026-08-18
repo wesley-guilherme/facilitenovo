@@ -1,3 +1,11 @@
+/**
+ * TELA: EmpresaConsultorScreen
+ *
+ * FUNCAO:
+ * Permite cadastrar/editar a empresa do consultor, incluindo dados de contato,
+ * mensagem padrao do formulario e logos usadas no documento assinado.
+ */
+
 import React, { useState, useRef } from 'react';
 import {
   View,
@@ -39,6 +47,7 @@ export default function EmpresaConsultorScreen() {
   const insets = useSafeAreaInsets();
   const { empresa, atualizarEmpresa } = useEmpresa();
 
+  // Refs para controlar foco, scroll e tecla "proximo" nos campos.
   const scrollViewRef = useRef<ScrollView>(null);
   const nomeRef = useRef<TextInput>(null);
   const enderecoRef = useRef<TextInput>(null);
@@ -155,6 +164,7 @@ export default function EmpresaConsultorScreen() {
     return '';
   };
 
+// Seleciona a logo pequena ou media da empresa do consultor.
 const handleSelecionarImagem = async (
   tipo: 'pequena' | 'media'
 ) => {
@@ -228,6 +238,7 @@ const handleSelecionarImagem = async (
   }
 };
 
+// Remove a imagem escolhida e limpa o campo correspondente.
 const handleExcluirImagem = (
   tipo: 'pequena' | 'media'
 ) => {

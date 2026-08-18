@@ -1,3 +1,12 @@
+/**
+ * CONSTANTE: LIMITES_CAMPOS
+ *
+ * FUNCAO:
+ * Centraliza os tamanhos maximos usados nos campos do app para manter
+ * validacoes e inputs com o mesmo limite.
+ */
+
+// Limites compartilhados entre telas, validadores e componentes de formulario.
 export const LIMITES_CAMPOS = {
   codigoReferencia: 10,
   nomeFantasia: 60,

@@ -1,3 +1,11 @@
+/**
+ * ARQUIVO: index.ts
+ *
+ * FUNCAO:
+ * Ponto de entrada do Expo/React Native que registra o componente App
+ * como raiz da aplicacao.
+ */
+
 import 'react-native-gesture-handler';
 import { registerRootComponent } from 'expo';
 

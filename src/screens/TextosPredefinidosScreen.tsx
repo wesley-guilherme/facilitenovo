@@ -1,3 +1,11 @@
+/**
+ * TELA: TextosPredefinidosScreen
+ *
+ * FUNCAO:
+ * Permite cadastrar, listar, editar e excluir textos usados na descricao
+ * do atendimento do Formulario de Visita.
+ */
+
 import React, { useState, useCallback } from 'react';
 import {
   View,
@@ -28,6 +36,7 @@ const STATUS_BAR_HEIGHT = StatusBar.currentHeight || 0;
 // Tipo da navegacao desta tela no drawer.
 type TextosPredefinidosScreenNavigationProp = DrawerNavigationProp<RootDrawerParamList, 'TextosPredefinidos'>;
 
+// Tipo local que representa um texto predefinido salvo no banco.
 type Texto = {
   id: string;
   texto: string;
@@ -37,6 +46,8 @@ type Texto = {
 
 export default function TextosPredefinidosScreen() {
   const navigation = useNavigation<TextosPredefinidosScreenNavigationProp>();
+
+  // Estados da lista, carregamento e modal de cadastro/edicao.
   const [textos, setTextos] = useState<Texto[]>([]);
   const [loading, setLoading] = useState(true);
   const [modalVisible, setModalVisible] = useState(false);
@@ -71,7 +82,6 @@ export default function TextosPredefinidosScreen() {
 
   };
 
-  // Recarregar quando a tela ganhar foco
   // Recarrega a lista quando a tela ganhar foco.
   useFocusEffect(
     useCallback(() => {

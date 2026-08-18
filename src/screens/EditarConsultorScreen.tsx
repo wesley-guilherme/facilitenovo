@@ -1,3 +1,11 @@
+/**
+ * TELA: EditarConsultorScreen
+ *
+ * FUNCAO:
+ * Permite cadastrar/editar os dados do consultor e sua foto de perfil,
+ * compartilhando essas informacoes com o restante do app.
+ */
+
 import React, { useState, useRef } from 'react';
 import {
   View,
@@ -50,6 +58,8 @@ export default function EditarConsultorScreen() {
   const [email, setEmail] = useState(consultorContext?.email || '');
   const [whatsapp, setWhatsapp] = useState(consultorContext?.whatsapp || '');
   const [rota, setRota] = useState(consultorContext?.rota || '');
+
+  // Define se ja existe cadastro para exibir ou esconder "Excluir Cadastro".
   const consultorCadastrado = Boolean(
     consultorContext?.nome?.trim() ||
     consultorContext?.email?.trim() ||
@@ -129,6 +139,7 @@ export default function EditarConsultorScreen() {
     }
   };
 
+  // Valida o nome da rota informada no perfil do consultor.
   const validarRota = (texto: string) => {
     if (texto.trim() === '') {
       return 'Rota é obrigatória';
