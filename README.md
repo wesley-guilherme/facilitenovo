@@ -13,9 +13,9 @@
   </p>
 
   <p>
-  <img src="https://img.shields.io/badge/Status-Produ%C3%A7%C3%A3o-238636?style=flat-square" alt="Status" />
-  <img src="https://img.shields.io/badge/Version-1.0.3-2563EB?style=flat-square" alt="Version" />
-  <img src="https://img.shields.io/badge/Platform-Mobile%20and%20Web-555555?style=flat-square" alt="Platform" />
+    <img src="https://img.shields.io/badge/Status-Production-238636?style=flat-square" alt="Status" />
+    <img src="https://img.shields.io/badge/Version-1.0.3-2563EB?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/Platform-Mobile_Web-555555?style=flat-square" alt="Platform" />
   </p>
 
   <p>
@@ -55,12 +55,24 @@ reduzindo atividades operacionais e retrabalho.
 A aplicação utiliza processamento e armazenamento
 local, sem depender de uma API remota própria.
 
+
 ## Demonstração
 
-Conheça o Facilite em funcionamento por meio de uma
-demonstração prática da aplicação.
+Conheça o Facilite em funcionamento por meio de uma demonstração prática da aplicação.
 
-**[Assistir ao vídeo demonstrativo](./documentacao_facilite/demonstracao/facilite-demo.mp4)**
+<div align="center">
+
+  <a href="./documentacao_facilite/demonstracao/facilite-demo.mp4">
+    <img src="./documentacao_facilite/demonstracao/capturas/screen_facilite%20%2811%29.jpeg" alt="Demonstração do Facilite" width="160" />
+  </a>
+
+  <p>
+    <a href="./documentacao_facilite/demonstracao/facilite-demo.mp4">
+      <strong>▶ Assistir ao vídeo demonstrativo</strong>
+    </a>
+  </p>
+
+</div>
 
 
 ### Interfaces da aplicação
