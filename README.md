@@ -1,152 +1,310 @@
+
 <div align="center">
-  <img src="./assets/logo_facilite.png" alt="Logotipo do Facilite" width="220" />
+
+  <img src="./assets/logo_facilite.png" alt="Logotipo do Facilite" width="160" />
 
   <h1>Facilite</h1>
 
+  <p><strong>Gestão inteligente de atendimentos presenciais</strong></p>
+
   <p>
-    Aplicativo para organizar visitas técnicas e comerciais, desde o cadastro do cliente
-    até a assinatura do atendimento e a geração de relatórios.
+    Registro de visitas, coleta de assinaturas, gestão de clientes
+    e geração de documentos em uma única aplicação.
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native" />
-    <img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo" />
-    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+    <img src="https://img.shields.io/badge/Status-Produção-238636?style=flat-square" alt="Status" />
+    <img src="https://img.shields.io/badge/Versão-1.0.3-blue?style=flat-square" alt="Versão" />
+    <img src="https://img.shields.io/badge/Plataforma-Mobile%20%7C%20Web-555?style=flat-square" alt="Plataforma" />
   </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React Native" />
+    <img src="https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white" alt="Expo" />
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/SQLite-07405E?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
+  </p>
+
+  <p>
+    <a href="#demonstração">Demonstração</a> ·
+    <a href="#principais-funcionalidades">Funcionalidades</a> ·
+    <a href="#arquitetura">Arquitetura</a> ·
+    <a href="#como-executar">Instalação</a> ·
+    <a href="#documentação">Documentação</a>
+  </p>
+
 </div>
 
 ---
 
 ## Sobre o projeto
 
-O **Facilite** centraliza a rotina de consultores que realizam atendimentos em campo. O aplicativo permite manter os dados do consultor e das empresas atendidas, registrar cada visita, coletar a assinatura do cliente e consultar o histórico por meio de relatórios.
+O **Facilite** é uma aplicação desenvolvida para otimizar
+a rotina de consultores de suporte in loco que realizam
+atendimentos presenciais em empresas clientes.
 
-Os dados são armazenados localmente com SQLite, e o próprio aplicativo oferece recursos para exportar e restaurar backups.
+A solução centraliza o cadastro de empresas, o registro
+de visitas, a coleta de assinaturas, a geração de
+documentos e o acompanhamento da frequência dos
+atendimentos.
 
-## Principais recursos
+Ao finalizar sua rota, o consultor pode compartilhar
+todos os formulários do dia em um único arquivo,
+reduzindo atividades operacionais e retrabalho.
 
-- cadastro do perfil do consultor e de sua empresa;
-- cadastro, edição e pesquisa de empresas clientes;
-- registro de visitas com protocolo, solicitante, data, horários e descrição;
-- textos predefinidos para agilizar o preenchimento de atendimentos recorrentes;
-- coleta e confirmação da assinatura do cliente;
-- relatórios de clientes por rota, visitas por período e frequência de atendimento;
-- avisos configuráveis para lembrar quando uma empresa deve ser visitada novamente;
-- backup e restauração dos dados, incluindo o histórico de visitas e assinaturas.
+A aplicação utiliza processamento e armazenamento
+local, sem depender de uma API remota própria.
 
-## Fluxo de atendimento
+## Demonstração
 
-1. Configure o perfil do consultor e os dados da empresa responsável.
-2. Cadastre as empresas que serão atendidas.
-3. Selecione um cliente e preencha o formulário da visita.
-4. Colete a assinatura do responsável pelo atendimento.
-5. Salve a visita e acompanhe o histórico pelos relatórios.
+Conheça o Facilite em funcionamento por meio de uma
+demonstração prática da aplicação.
 
-## Telas do aplicativo
+**[Assistir ao vídeo demonstrativo](./documentacao_facilite/demonstracao/facilite-demo.mp4)**
+
+### Interfaces da aplicação
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <img src="./documentacao_facilite/capturas/01_inicio.png" alt="Tela inicial do Facilite" />
+    <td align="center" width="33%">
+      <img src="./documentacao_facilite/capturas/01_inicio.png" alt="Tela inicial" width="220" />
       <br />
-      <sub><b>Início</b> — acesso rápido às principais rotinas.</sub>
+      <sub><b>Tela inicial</b></sub>
     </td>
-    <td align="center" width="50%">
-      <img src="./documentacao_facilite/capturas/06_empresas_cadastradas.png" alt="Empresas cadastradas no Facilite" />
+    <td align="center" width="33%">
+      <img src="./documentacao_facilite/capturas/06_empresas_cadastradas.png" alt="Empresas" width="220" />
       <br />
-      <sub><b>Empresas</b> — pesquisa e gestão dos clientes.</sub>
+      <sub><b>Gestão de empresas</b></sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="./documentacao_facilite/capturas/08_formulario_visita.png" alt="Formulário de visita do Facilite" />
+    <td align="center" width="33%">
+      <img src="./documentacao_facilite/capturas/08_formulario_visita.png" alt="Formulário de visita" width="220" />
       <br />
-      <sub><b>Formulário de visita</b> — registro completo do atendimento.</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="./documentacao_facilite/capturas/09_assinatura.png" alt="Coleta de assinatura no Facilite" />
-      <br />
-      <sub><b>Assinatura</b> — confirmação do atendimento pelo cliente.</sub>
+      <sub><b>Registro de visitas</b></sub>
     </td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <img src="./documentacao_facilite/capturas/11_relatorios.png" alt="Relatórios disponíveis no Facilite" />
+    <td align="center" width="33%">
+      <img src="./documentacao_facilite/capturas/09_assinatura.png" alt="Assinatura" width="220" />
       <br />
-      <sub><b>Relatórios</b> — acompanhamento das visitas e da carteira.</sub>
+      <sub><b>Coleta de assinatura</b></sub>
     </td>
-    <td align="center" width="50%">
-      <img src="./documentacao_facilite/capturas/18_configuracoes.png" alt="Configurações e backup do Facilite" />
+    <td align="center" width="33%">
+      <img src="./documentacao_facilite/capturas/11_relatorios.png" alt="Relatórios" width="220" />
       <br />
-      <sub><b>Configurações</b> — avisos, backup e restauração.</sub>
+      <sub><b>Relatórios gerenciais</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="./documentacao_facilite/capturas/18_configuracoes.png" alt="Configurações" width="220" />
+      <br />
+      <sub><b>Configurações e backup</b></sub>
     </td>
   </tr>
 </table>
 
-## Tecnologias
+[Visualizar galeria completa de demonstração](./documentacao_facilite/demonstracao/capturas/)
 
-- **React Native** e **React 19** para a interface;
-- **Expo 54** para desenvolvimento e execução multiplataforma;
-- **TypeScript** para tipagem e manutenção do código;
-- **React Navigation** para a navegação em menu lateral;
-- **Expo SQLite** para persistência local;
-- **React Native Signature Canvas** para coleta de assinaturas;
-- **Expo Print** e **Expo Sharing** para geração e compartilhamento de documentos.
+## Principais funcionalidades
+
+### Gestão de clientes
+
+- Cadastro do perfil do consultor.
+- Cadastro da empresa do consultor.
+- Cadastro, edição e pesquisa de empresas clientes.
+- Histórico de atendimentos por empresa.
+
+### Registro de atendimentos
+
+- Registro de protocolo, solicitante, data e horários.
+- Descrição dos serviços realizados.
+- Textos predefinidos para agilizar o preenchimento.
+- Coleta e confirmação da assinatura na tela.
+
+### Gestão de documentos
+
+- Pré-visualização do formulário assinado.
+- Personalização com logotipo e marca d'água.
+- Exportação de formulários em PDF e PNG.
+- Compartilhamento individual de documentos.
+- Compartilhamento de visitas por data em arquivo ZIP.
+
+### Monitoramento e relatórios
+
+- Avisos configuráveis de prazo de revisita.
+- Identificação de clientes com visitas atrasadas.
+- Relatórios de clientes por rota.
+- Relatórios de visitas por período.
+- Identificação de clientes sem visitas recentes.
+- Relatórios de frequência de atendimento.
+
+### Gerenciamento de dados
+
+- Armazenamento local com SQLite.
+- Backup e restauração por arquivo.
+- Inclusão opcional do histórico de visitas e assinaturas.
+
+## Fluxo de atendimento
+
+1. Configure o perfil do consultor e sua empresa.
+2. Cadastre as empresas clientes.
+3. Selecione o cliente e registre a visita.
+4. Colete a assinatura do responsável.
+5. Gere o formulário do atendimento.
+6. Compartilhe individualmente ou em lote.
+7. Acompanhe o histórico e os prazos de revisita.
+
+## Arquitetura
+
+O Facilite utiliza uma arquitetura baseada em
+processamento local, separando a interface, os
+serviços de negócio, a persistência de dados e
+o gerenciamento de documentos.
+
+```mermaid
+flowchart TD
+    A["Interface React Native / Expo"] --> B["Serviços TypeScript"]
+    B --> C["Repositórios"]
+    B --> D["Serviços de documentos"]
+    C --> E["Expo SQLite"]
+    E --> F[("facilite.db")]
+    D --> G["Expo Print / FileSystem / JSZip"]
+    G --> H["PDF / PNG / ZIP"]
+    H --> I["Compartilhamento"]
+```
+
+### Decisões arquiteturais
+
+- Processamento da lógica de negócio no aplicativo.
+- Persistência local utilizando SQLite.
+- Separação entre serviços e repositórios.
+- Componentes reutilizáveis.
+- Geração e compartilhamento integrado de documentos.
+- Redução da dependência de serviços remotos.
+- Backup e restauração por arquivo.
+
+## Stack tecnológica
+
+| Tecnologia | Aplicação |
+| --- | --- |
+| TypeScript / TSX | Desenvolvimento e tipagem |
+| React 19 | Interface e componentes |
+| React Native 0.81 | Desenvolvimento mobile |
+| Expo SDK 54 | Desenvolvimento multiplataforma |
+| React Native Web | Versão para navegador |
+| React Navigation | Navegação da aplicação |
+| Expo SQLite | Persistência local |
+| React Native Signature Canvas | Coleta de assinaturas |
+| Expo Print | Geração de documentos |
+| Expo Sharing | Compartilhamento |
+| Expo FileSystem | Gerenciamento de arquivos |
+| JSZip | Compactação de documentos |
+
+## Banco de dados
+
+A aplicação utiliza o banco SQLite local `facilite.db`,
+integrado por meio do Expo SQLite.
+
+São armazenados:
+
+- Empresas clientes.
+- Registros de visitas.
+- Registros de assinaturas.
+- Perfil do consultor.
+- Empresa do consultor.
+- Configurações da aplicação.
+- Textos predefinidos.
 
 ## Estrutura do projeto
 
 ```text
-Facilitenovo/
-├── assets/                         # Logos, ícones e imagens da aplicação
-├── documentacao_facilite/          # Manual e capturas de tela
+facilitenovo/
+├── assets/
+├── documentacao_facilite/
+│   ├── capturas/
+│   ├── demonstracao/
+│   │   ├── capturas/
+│   │   └── facilite-demo.mp4
+│   ├── build_manual.py
+│   ├── Manual_do_Usuario_Facilite.docx
+│   └── Manual_do_Usuario_Facilite.pdf
 ├── src/
-│   ├── components/                 # Componentes reutilizáveis
-│   ├── contexts/                   # Contextos do consultor e da empresa
-│   ├── database/                   # Inicialização e repositórios SQLite
-│   ├── screens/                    # Telas do aplicativo
-│   ├── services/                   # Relatórios, imagens e avisos
-│   ├── types/                      # Tipos de navegação
-│   └── utils/                      # Formatação e validação
-├── App.tsx                         # Navegação e composição principal
-└── package.json                    # Dependências e scripts
+│   ├── components/
+│   ├── contexts/
+│   ├── database/
+│   ├── screens/
+│   ├── services/
+│   ├── types/
+│   └── utils/
+├── App.tsx
+├── app.json
+├── package.json
+└── README.md
 ```
 
 ## Como executar
 
 ### Pré-requisitos
 
-- [Node.js](https://nodejs.org/) em versão LTS;
-- npm;
-- para executar em um dispositivo físico, o aplicativo [Expo Go](https://expo.dev/go).
+- [Node.js](https://nodejs.org/) em versão compatível com o Expo SDK 54.
+- npm.
+- [Expo Go](https://expo.dev/go) compatível com o SDK
+  ou ambiente de desenvolvimento nativo.
 
 ### Instalação
 
 ```bash
 git clone https://github.com/wesley-guilherme/facilitenovo.git
-cd Facilitenovo
+cd facilitenovo
 npm install
 npm start
 ```
 
-Após iniciar o Expo, use o QR Code exibido no terminal ou escolha uma das opções de execução disponíveis.
+Após iniciar o Expo, utilize o QR Code exibido
+no terminal ou escolha uma das opções de execução
+disponíveis.
 
 ### Comandos disponíveis
 
 ```bash
-npm start          # inicia o servidor de desenvolvimento na rede local
-npm run android    # abre o projeto no Android
-npm run ios        # abre o projeto no iOS
-npm run web        # abre a versão web
-npm run start:tunnel # inicia o Expo por túnel
+npm start
+npm run android
+npm run ios
+npm run web
+npm run start:tunnel
 ```
 
 ## Documentação
 
-Consulte o [Manual do Usuário do Facilite](./output/pdf/Manual_do_Usuario_Facilite.pdf) para conhecer o passo a passo completo de configuração, cadastro e registro de visitas.
+O projeto possui um manual do usuário com orientações
+sobre configuração, cadastro de empresas, registro
+de visitas e utilização das funcionalidades.
+
+- [Manual do usuário — PDF](./documentacao_facilite/Manual_do_Usuario_Facilite.pdf)
+- [Manual do usuário — Word](./documentacao_facilite/Manual_do_Usuario_Facilite.docx)
+- [Galeria de demonstração](./documentacao_facilite/demonstracao/capturas/)
+
+## Status do projeto
+
+| Informação | Status |
+| --- | --- |
+| Ambiente | Produção |
+| Versão | 1.0.3 |
+| Plataforma | Mobile e Web |
+| Arquitetura | Processamento local |
+| Banco de dados | SQLite |
+
+## Autor
+
+**Wesley Santos Guilherme**
+
+Desenvolvimento de software e aplicações web e mobile.
+
+[GitHub](https://github.com/wesley-guilherme)
 
 ---
 
 <div align="center">
-  <sub>Desenvolvido para tornar a rotina de visitas mais simples, organizada e rastreável.</sub>
+  <sub>
+    Desenvolvido para tornar a rotina de visitas
+    mais simples, organizada e rastreável.
+  </sub>
 </div>
