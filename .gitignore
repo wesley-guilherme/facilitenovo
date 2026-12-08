@@ -47,3 +47,10 @@ expo-web-*.err.log
 # generated native folders
 /ios
 /android
+
+# Temporary documentation files
+/documentacao_facilite/lo_profile_manual/
+/documentacao_facilite/lo_profile_manual2/
+/documentacao_facilite/qa_manual/
+/documentacao_facilite/qa_manual2/
+/documentacao_facilite/qa_render/
