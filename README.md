@@ -13,9 +13,9 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Status-Produção-238636?style=flat-square" alt="Status" />
-    <img src="https://img.shields.io/badge/Versão-1.0.3-blue?style=flat-square" alt="Versão" />
-    <img src="https://img.shields.io/badge/Plataforma-Mobile%20%7C%20Web-555?style=flat-square" alt="Plataforma" />
+  <img src="https://img.shields.io/badge/Status-Produ%C3%A7%C3%A3o-238636?style=flat-square" alt="Status" />
+  <img src="https://img.shields.io/badge/Version-1.0.3-2563EB?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/Platform-Mobile%20and%20Web-555555?style=flat-square" alt="Platform" />
   </p>
 
   <p>
@@ -62,46 +62,47 @@ demonstração prática da aplicação.
 
 **[Assistir ao vídeo demonstrativo](./documentacao_facilite/demonstracao/facilite-demo.mp4)**
 
+
 ### Interfaces da aplicação
 
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="./documentacao_facilite/capturas/01_inicio.png" alt="Tela inicial" width="220" />
+      <img src="./documentacao_facilite/demonstracao/capturas/screen_facilite%20%286%29.jpeg" alt="Tela inicial" width="220" />
       <br />
       <sub><b>Tela inicial</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="./documentacao_facilite/capturas/06_empresas_cadastradas.png" alt="Empresas" width="220" />
+      <img src="./documentacao_facilite/demonstracao/capturas/screen_facilite%20%2813%29.jpeg" alt="Gestão de clientes" width="220" />
       <br />
-      <sub><b>Gestão de empresas</b></sub>
+      <sub><b>Gestão de clientes</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="./documentacao_facilite/capturas/08_formulario_visita.png" alt="Formulário de visita" width="220" />
+      <img src="./documentacao_facilite/demonstracao/capturas/screen_facilite%20%283%29.jpeg" alt="Registro de visitas" width="220" />
       <br />
       <sub><b>Registro de visitas</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <img src="./documentacao_facilite/capturas/09_assinatura.png" alt="Assinatura" width="220" />
+      <img src="./documentacao_facilite/demonstracao/capturas/screen_facilite%20%285%29.jpeg" alt="Coleta de assinatura" width="220" />
       <br />
       <sub><b>Coleta de assinatura</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="./documentacao_facilite/capturas/11_relatorios.png" alt="Relatórios" width="220" />
+      <img src="./documentacao_facilite/demonstracao/capturas/screen_facilite%20%282%29.jpeg" alt="Documento gerado" width="220" />
       <br />
-      <sub><b>Relatórios gerenciais</b></sub>
+      <sub><b>Documento gerado</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="./documentacao_facilite/capturas/18_configuracoes.png" alt="Configurações" width="220" />
+      <img src="./documentacao_facilite/demonstracao/capturas/screen_facilite%20%284%29.jpeg" alt="Relatórios" width="220" />
       <br />
-      <sub><b>Configurações e backup</b></sub>
+      <sub><b>Relatórios gerenciais</b></sub>
     </td>
   </tr>
 </table>
 
-[Visualizar galeria completa de demonstração](./documentacao_facilite/demonstracao/capturas/)
+[Visualizar todas as 19 capturas de tela](./documentacao_facilite/demonstracao/capturas/)
 
 ## Principais funcionalidades
 
