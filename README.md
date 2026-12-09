@@ -1,7 +1,7 @@
 
 <div align="center">
 
-  <img src="./assets/logo_facilite.png" alt="Logotipo do Facilite" width="160" />
+  <img src="./documentacao_facilite/demonstracao/logo-readme.png" alt="Logotipo do Facilite" width="180" />
 
   <h1>Facilite</h1>
 
