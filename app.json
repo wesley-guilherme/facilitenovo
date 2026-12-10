@@ -17,7 +17,7 @@
     },
     "android": {
       "package": "com.wesleyguilherme.facilite",
-      "versionCode": 4,
+      "versionCode": 5,
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon-facilite-v3.png",
         "backgroundColor": "#2463EB"

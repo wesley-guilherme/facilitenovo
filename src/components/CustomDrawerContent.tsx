@@ -110,7 +110,7 @@ export default function CustomDrawerContent(props: any) {
         <View style={styles.copyrightContainer}>
           <Text style={styles.copyrightText}>Criado por: Wesley Guilherme</Text>
           <Text style={styles.copyrightText}>© Copyright 2026</Text>
-          <Text style={styles.versionText}>Versão 1.0.0</Text>
+          <Text style={styles.versionText}>Versão 1.0.3</Text>
         </View>
       </View>
     </SafeAreaView>

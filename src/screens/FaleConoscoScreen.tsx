@@ -165,7 +165,7 @@ export default function FaleConoscoScreen() {
         {/* Copyright */}
         <View style={styles.copyrightContainer}>
           <Text style={styles.copyrightText}>© 2026 FACILITE</Text>
-          <Text style={styles.copyrightText}>Versão 1.0.0</Text>
+          <Text style={styles.copyrightText}>Versão 1.0.3</Text>
           <Text style={styles.copyrightText}>Desenvolvido com ❤️ para consultores de campo</Text>
         </View>
       </ScrollView>
