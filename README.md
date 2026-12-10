@@ -25,6 +25,21 @@
     <img src="https://img.shields.io/badge/SQLite-07405E?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
   </p>
 
+     
+<p>
+  <a href="https://github.com/wesley-guilherme/facilitenovo/releases/download/v1.0.3/Facilite-v1.0.3.apk">
+    <img src="https://img.shields.io/badge/Download-APK-238636?style=for-the-badge&logo=android&logoColor=white" alt="Download APK Android" />
+  </a>
+</p>
+
+<p>
+  <sub>
+    Versão 1.0.3 · 81,32 MiB ·
+    <a href="https://github.com/wesley-guilherme/facilitenovo/releases/tag/v1.0.3">Release Notes</a>
+  </sub>
+</p>
+
+
   <p>
     <a href="#demonstração">Demonstração</a> ·
     <a href="#principais-funcionalidades">Funcionalidades</a> ·
